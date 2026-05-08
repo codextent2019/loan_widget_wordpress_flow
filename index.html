@@ -1,0 +1,392 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#F7F8FA;--card:#FFFFFF;
+  --sky:#1E6FD4;--sky-light:#EBF3FD;--sky-dim:#A8C8F0;
+  --gold:#D48A00;--gold-light:#FFF8E6;
+  --green:#0A8C5C;--green-light:#E8F8F2;
+  --red:#C0392B;--red-light:#FEF0EE;
+  --purple:#6C3FC5;--purple-light:#F3EFFE;
+  --text:#1A2535;--muted:#5C6B82;--dim:#9AAABB;--border:#E2E8F0;
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --bg:#0D1520;--card:#152030;
+    --sky:#4A9EF0;--sky-light:rgba(74,158,240,.1);--sky-dim:#2A5A90;
+    --gold:#F0B030;--gold-light:rgba(240,176,48,.1);
+    --green:#20C080;--green-light:rgba(32,192,128,.1);
+    --red:#E86050;--red-light:rgba(232,96,80,.1);
+    --purple:#A07AE8;--purple-light:rgba(160,122,232,.1);
+    --text:#E8EDF5;--muted:#8090A8;--dim:#4A5A6A;--border:#1E3050;
+  }
+}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:14px;line-height:1.5}
+.wrap{max-width:660px;margin:0 auto;padding:16px 12px 28px}
+
+.sec-label{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.sec-num{width:22px;height:22px;border-radius:50%;background:var(--sky);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sec-title{font-size:13px;font-weight:700;color:var(--text);text-transform:uppercase;letter-spacing:.06em}
+
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px 20px;margin-bottom:14px}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,#0D1B2E 0%,#1B3050 100%);border-radius:12px;padding:22px 24px;margin-bottom:16px}
+@media(prefers-color-scheme:dark){.hero{background:linear-gradient(135deg,#0A1220 0%,#142040 100%)}}
+.hero-eyebrow{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.hero-tag{background:rgba(74,158,240,.2);color:#7EC0F8;border:1px solid rgba(74,158,240,.3);border-radius:20px;font-size:11px;font-weight:600;padding:3px 11px}
+.hero-h{font-size:21px;font-weight:700;color:#fff;line-height:1.25;margin-bottom:6px}
+.hero-sub{font-size:13px;color:rgba(255,255,255,.55);line-height:1.5}
+.hero-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.hero-pill{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:20px;font-size:11px;color:rgba(255,255,255,.6);padding:3px 10px}
+.hero-pill strong{color:rgba(255,255,255,.9);font-weight:600}
+
+/* PROBLEM / SOLUTION */
+.ps-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.ps-card{border-radius:10px;padding:14px 16px}
+.ps-card.problem{background:var(--red-light);border:1px solid rgba(192,57,43,.15)}
+.ps-card.solution{background:var(--green-light);border:1px solid rgba(10,140,92,.15)}
+.ps-head{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px}
+.ps-card.problem .ps-head{color:var(--red)}
+.ps-card.solution .ps-head{color:var(--green)}
+.ps-item{font-size:12px;color:var(--muted);margin-bottom:5px;display:flex;gap:6px;line-height:1.4}
+
+/* FLOW */
+.flow{display:flex;align-items:stretch;gap:0;margin-bottom:14px}
+.flow-step{flex:1;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px 10px;text-align:center}
+.flow-arrow{display:flex;align-items:center;padding:0 4px;color:var(--dim);font-size:18px;flex-shrink:0}
+.flow-icon{font-size:22px;margin-bottom:5px}
+.flow-name{font-size:11px;font-weight:700;color:var(--text);margin-bottom:2px}
+.flow-sub{font-size:10px;color:var(--muted);line-height:1.4}
+.flow-step.yours{border-color:var(--sky);background:var(--sky-light)}
+.flow-step.yours .flow-name{color:var(--sky)}
+
+/* DEMO */
+.demo-wrap{background:var(--bg);border:1.5px dashed var(--border);border-radius:10px;overflow:hidden;margin-top:4px}
+.demo-topbar{background:var(--border);height:26px;display:flex;align-items:center;padding:0 10px;gap:5px}
+.demo-dot{width:8px;height:8px;border-radius:50%}
+.demo-dot.r{background:#FC5F57}.demo-dot.y{background:#FDBC2C}.demo-dot.g{background:#34C749}
+.demo-url{font-size:10px;color:var(--dim);margin-left:6px;font-family:monospace}
+.demo-page{padding:12px 14px}
+.listing-strip{display:flex;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--border);margin-bottom:10px}
+.car-thumb{width:68px;height:42px;background:linear-gradient(135deg,#C8D8E8,#8AAAC8);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.site-label{display:inline-block;background:var(--sky-light);color:var(--sky);border:1px solid var(--sky-dim);border-radius:4px;font-size:10px;font-weight:600;padding:2px 7px;margin-bottom:3px}
+.car-title{font-size:13px;font-weight:700;color:var(--text)}
+.car-price{font-size:14px;font-weight:700;color:var(--sky);margin-top:1px}
+.car-note{font-size:10px;color:var(--dim);margin-top:1px}
+.shortcode-pill{display:inline-flex;align-items:center;gap:6px;background:var(--green-light);border:1px dashed rgba(10,140,92,.3);border-radius:6px;padding:4px 10px;margin-bottom:8px}
+.sc-tag{color:var(--green);font-weight:700;font-size:10px;text-transform:uppercase;letter-spacing:.04em}
+.sc-val{font-family:monospace;color:var(--green);font-size:11px}
+.widget-box{background:var(--sky-light);border:1px solid var(--sky-dim);border-radius:8px;overflow:hidden}
+.widget-topbar{background:var(--sky);padding:7px 12px;display:flex;align-items:center;justify-content:space-between}
+.widget-topbar-title{font-size:12px;font-weight:700;color:#fff}
+.widget-api-tag{background:rgba(255,255,255,.2);color:#fff;font-size:9px;font-weight:600;border-radius:3px;padding:2px 7px}
+.widget-inner{padding:10px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wfield label{display:block;font-size:10px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:3px}
+.wfield input,.wfield select{width:100%;background:var(--card);border:1px solid var(--border);border-radius:5px;padding:5px 8px;font-size:12px;color:var(--text);outline:none;font-family:inherit}
+.wfield input:focus,.wfield select:focus{border-color:var(--sky)}
+.w2col{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.result-box{background:var(--card);border:1px solid var(--border);border-radius:7px;padding:9px;margin-top:7px;text-align:center}
+.result-label{font-size:10px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.result-amt{font-size:24px;font-weight:700;color:var(--sky);letter-spacing:-.02em}
+.result-sub{font-size:10px;color:var(--dim)}
+.result-stats{display:flex;justify-content:space-between;margin-top:5px;border-top:1px solid var(--border);padding-top:5px}
+.rs{text-align:center}
+.rs-val{font-size:11px;font-weight:700;color:var(--text)}
+.rs-key{font-size:9px;color:var(--muted)}
+.sched-head{font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+table.st{width:100%;border-collapse:collapse;font-size:10px}
+table.st th{text-align:right;color:var(--dim);font-weight:600;padding:2px 3px;border-bottom:1px solid var(--border)}
+table.st th:first-child{text-align:left}
+table.st td{text-align:right;padding:2.5px 3px;color:var(--muted)}
+table.st td:first-child{text-align:left;font-weight:600;color:var(--text)}
+table.st tr:nth-child(even) td{background:rgba(0,0,0,.02)}
+.td-p{color:var(--green)!important}.td-i{color:var(--red)!important}
+.sched-more{font-size:10px;color:var(--dim);text-align:center;padding-top:3px;border-top:1px solid var(--border);margin-top:2px}
+
+/* EXAMPLE SITES */
+.examples-note{font-size:12px;color:var(--muted);background:var(--gold-light);border:1px solid rgba(212,138,0,.18);border-radius:8px;padding:9px 13px;margin-bottom:14px;display:flex;gap:8px;align-items:flex-start}
+.examples-note strong{color:var(--gold)}
+
+/* ROLES */
+.roles-grid{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:14px}
+.role-card{border-radius:10px;padding:14px 16px}
+.role-card.john{background:var(--gold-light);border:1px solid rgba(212,138,0,.18)}
+.role-card.raj{background:var(--sky-light);border:1px solid rgba(30,111,212,.18)}
+.role-head{display:flex;align-items:center;gap:7px;margin-bottom:10px}
+.role-avatar{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff}
+.role-avatar.j{background:var(--gold)}.role-avatar.r{background:var(--sky)}
+.role-name{font-size:13px;font-weight:700;color:var(--text)}
+.role-item{font-size:13px;color:var(--muted);margin-bottom:5px;display:flex;gap:6px;line-height:1.4}
+.tick{color:var(--green);font-weight:700;flex-shrink:0}
+.cross{color:var(--red);flex-shrink:0}
+
+/* TIMELINE */
+.tl-wrap{margin-bottom:14px}
+.tl-row{display:flex;gap:0}
+.tl-item{flex:1;padding:11px 10px;background:var(--card);border:1px solid var(--border);text-align:center}
+.tl-item:first-child{border-radius:8px 0 0 8px}
+.tl-item:last-child{border-radius:0 8px 8px 0}
+.tl-item:not(:last-child){border-right:none}
+.tl-week{font-size:10px;font-weight:700;color:var(--sky);text-transform:uppercase;letter-spacing:.04em}
+.tl-task{font-size:11px;font-weight:600;color:var(--text);margin:3px 0 2px}
+.tl-who{font-size:10px;color:var(--muted)}
+.tl-item.both{background:var(--gold-light)}
+.tl-item.raj-only{background:var(--sky-light)}
+.tl-note{font-size:11px;color:var(--dim);text-align:center;margin-top:6px}
+
+/* FUTURE PLATFORMS */
+.future-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:6px}
+.future-card{background:var(--card);border:1px solid var(--border);border-radius:9px;padding:11px 10px;text-align:center}
+.future-card.active{border-color:var(--sky);background:var(--sky-light)}
+.future-icon{font-size:20px;margin-bottom:4px}
+.future-name{font-size:11px;font-weight:700;color:var(--text)}
+.future-sub{font-size:10px;color:var(--muted);margin-top:2px;line-height:1.4}
+.future-badge{display:inline-block;font-size:9px;font-weight:600;border-radius:3px;padding:2px 6px;margin-top:4px;text-transform:uppercase;letter-spacing:.04em}
+.badge-live{background:var(--green-light);color:var(--green)}
+.badge-next{background:var(--sky-light);color:var(--sky)}
+.badge-later{background:var(--purple-light);color:var(--purple)}
+.future-note{font-size:11px;color:var(--dim);text-align:center;margin-top:2px}
+
+select.wfield option{background:#1E2D45}
+</style>
+
+<div class="wrap">
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">
+    <div class="hero-tag">📋 One-Page Sketch · For John</div>
+  </div>
+  <div class="hero-h">A zero-code WordPress widget powered by your API</div>
+  <div class="hero-sub">Any website owner — finance, real estate, auto, personal loans — embeds a live amortization calculator with a single shortcode. No developer required on their end.</div>
+  <div class="hero-pills">
+    <div class="hero-pill"><strong>Auto dealers</strong> · example use case</div>
+    <div class="hero-pill"><strong>Mortgage brokers</strong> · example use case</div>
+    <div class="hero-pill"><strong>Personal finance blogs</strong> · example use case</div>
+    <div class="hero-pill"><strong>Any loan-adjacent site</strong></div>
+  </div>
+</div>
+
+<!-- PROBLEM & SOLUTION -->
+<div class="sec-label"><div class="sec-num">1</div><div class="sec-title">The Opportunity</div></div>
+<div class="ps-row">
+  <div class="ps-card problem">
+    <div class="ps-head">❌ Right Now</div>
+    <div class="ps-item"><span>•</span><span>Your API is only accessible to developers — most websites can't use it</span></div>
+    <div class="ps-item"><span>•</span><span>Site owners wanting a loan calculator must build something from scratch</span></div>
+    <div class="ps-item"><span>•</span><span>Huge potential user base sitting untapped</span></div>
+  </div>
+  <div class="ps-card solution">
+    <div class="ps-head">✅ With This Widget</div>
+    <div class="ps-item"><span>•</span><span>Any WordPress site owner installs a plugin — zero coding</span></div>
+    <div class="ps-item"><span>•</span><span>A live calculator appears on any page, powered by your API</span></div>
+    <div class="ps-item"><span>•</span><span>Every payment tweak by a visitor = a new API call</span></div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<div class="sec-label"><div class="sec-num">2</div><div class="sec-title">How It Works in 3 Steps</div></div>
+<div class="flow">
+  <div class="flow-step">
+    <div class="flow-icon">🌐</div>
+    <div class="flow-name">Site owner installs plugin</div>
+    <div class="flow-sub">One click from WordPress dashboard — no developer needed</div>
+  </div>
+  <div class="flow-arrow">→</div>
+  <div class="flow-step">
+    <div class="flow-icon">📋</div>
+    <div class="flow-name">Pastes a shortcode</div>
+    <div class="flow-sub">One line on any page auto-embeds the live calculator</div>
+  </div>
+  <div class="flow-arrow">→</div>
+  <div class="flow-step yours">
+    <div class="flow-icon">🧮</div>
+    <div class="flow-name">Your API runs it</div>
+    <div class="flow-sub">Every visitor interaction calls your endpoint live</div>
+  </div>
+</div>
+
+<!-- DEMO WIDGET -->
+<div class="sec-label"><div class="sec-num">3</div><div class="sec-title">Live Example — Auto Dealer Site</div></div>
+<div class="examples-note">
+  <span>💡</span>
+  <span>Below is an <strong>auto dealer</strong> as one example. The same widget works identically on mortgage broker sites, personal finance blogs, loan comparison platforms — any site with loan-related content.</span>
+</div>
+<div class="card" style="padding:10px">
+  <div class="demo-wrap">
+    <div class="demo-topbar">
+      <div class="demo-dot r"></div><div class="demo-dot y"></div><div class="demo-dot g"></div>
+      <div class="demo-url">premiermotors.com/inventory/2024-bmw-530i</div>
+    </div>
+    <div class="demo-page">
+      <div class="listing-strip">
+        <div class="car-thumb">🚗</div>
+        <div>
+          <div class="site-label">Auto Dealer — example site</div>
+          <div class="car-title">2024 BMW 530i xDrive</div>
+          <div class="car-price">$42,500</div>
+          <div class="car-note">Any product or listing page</div>
+        </div>
+      </div>
+      <div class="shortcode-pill">
+        <span class="sc-tag">Shortcode pasted by site owner ↓</span>
+        <span class="sc-val">[loan_calculator amount="42500"]</span>
+      </div>
+      <div class="widget-box">
+        <div class="widget-topbar">
+          <div class="widget-topbar-title">💳 Loan Payment Calculator</div>
+          <div class="widget-api-tag">Powered by Your API</div>
+        </div>
+        <div class="widget-inner">
+          <div>
+            <div class="wfield"><label>Loan Amount ($)</label><input id="wp" type="number" value="42500" oninput="wCalc()"></div>
+            <div class="wfield" style="margin-top:6px"><label>Down Payment ($)</label><input id="wd" type="number" value="5000" oninput="wCalc()"></div>
+            <div class="w2col">
+              <div class="wfield"><label>Rate %</label><input id="wr" type="number" value="6.9" step="0.1" oninput="wCalc()"></div>
+              <div class="wfield"><label>Term (mo)</label>
+                <select id="wt" onchange="wCalc()">
+                  <option>24</option><option>36</option><option>48</option><option selected>60</option><option>72</option><option>84</option>
+                </select>
+              </div>
+            </div>
+            <div class="result-box">
+              <div class="result-label">Monthly Payment</div>
+              <div class="result-amt" id="wm">$739</div>
+              <div class="result-sub">Est. · Principal + Interest</div>
+              <div class="result-stats">
+                <div class="rs"><div class="rs-val" id="wla">$37,500</div><div class="rs-key">Loan amt</div></div>
+                <div class="rs"><div class="rs-val" id="wti" style="color:var(--red)">$6,858</div><div class="rs-key">Total interest</div></div>
+                <div class="rs"><div class="rs-val" id="wtc">$44,358</div><div class="rs-key">Total cost</div></div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="sched-head">Amortization Schedule</div>
+            <table class="st">
+              <thead><tr><th>Mo.</th><th>Payment</th><th>Principal</th><th>Interest</th><th>Balance</th></tr></thead>
+              <tbody id="wsb"></tbody>
+            </table>
+            <div class="sched-more" id="wsm"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- What I'll Deliver -->
+<div class="sec-label"><div class="sec-num">4</div><div class="sec-title">What I'll Deliver</div></div>
+<div class="roles-grid">
+  <div class="role-card raj">
+
+    <div class="role-item"><span class="tick">✓</span><span>Build the WordPress plugin end-to-end [Shortcode widget, settings panel, API integration]</span></div>
+    <div class="role-item"><span class="tick">✓</span><span>Test across environments - Multiple WordPress themes and configurations.</span></div>
+    <div class="role-item"><span class="tick">✓</span><span>Handle the full WP.org marketplace submission</span></div>
+    <div class="role-item"><span class="tick">✓</span><span>Navigate all approval red tape [Full marketplace listing, assets, and documentation]</span></div>
+    <div class="role-item"><span class="tick">✓</span><span>Maintain and update the plugin (future)</span></div>
+    <div class="role-item"><span class="tick">✓</span><span>Handle all Technical support</span></div>
+  </div>
+</div>
+
+<!-- TIMELINE -->
+<div class="sec-label"><div class="sec-num">5</div><div class="sec-title">Timeline</div></div>
+<div class="tl-wrap">
+  <div class="tl-row">
+    <div class="tl-item both">
+      <div class="tl-week">Start</div>
+      <div class="tl-task">Discussion and Agreements</div>
+      <div class="tl-who">John + Raj</div>
+    </div>
+    <div class="tl-item raj-only">
+      <div class="tl-week">Week 1</div>
+      <div class="tl-task">Build &amp; test plugin</div>
+      <div class="tl-who">Raj only</div>
+    </div>
+    <div class="tl-item raj-only">
+      <div class="tl-week">Week 2</div>
+      <div class="tl-task">Submit to WP.org</div>
+      <div class="tl-who">Raj only</div>
+    </div>
+    <div class="tl-item raj-only">
+      <div class="tl-week">Week 2–3</div>
+      <div class="tl-task">Approval &amp; live</div>
+      <div class="tl-who">WP review process</div>
+    </div>
+  </div>
+  <div class="tl-note">⏱ Full build, submission and approval within 2 weeks</div>
+</div>
+
+<!-- FUTURE PLATFORMS -->
+<div class="sec-label"><div class="sec-num">6</div><div class="sec-title">WordPress Is Just the Start</div></div>
+<div class="card" style="padding:14px 16px;margin-bottom:8px">
+  <p style="font-size:12px;color:var(--muted);margin-bottom:12px;line-height:1.6">Once the WordPress plugin is live and running, the same integration can be extended to other platforms — each one opening your API to a completely new audience with no extra effort from your side.</p>
+  <div class="future-grid">
+    <div class="future-card active">
+      <div class="future-icon">🔌</div>
+      <div class="future-name">WordPress</div>
+      <div class="future-sub">Plugin · WP.org marketplace</div>
+      
+    </div>
+    <div class="future-card">
+      <div class="future-icon">🧩</div>
+      <div class="future-name">Joomla / OpenCart</div>
+      <div class="future-sub">Module &amp; extension builds</div>
+      
+    </div>
+    <div class="future-card">
+      <div class="future-icon">🤖</div>
+      <div class="future-name">Telegram / Slack</div>
+      <div class="future-sub">Bots for instant loan queries</div>
+      
+    </div>
+    <div class="future-card">
+      <div class="future-icon">🌐</div>
+      <div class="future-name">Chrome / Firefox</div>
+      <div class="future-sub">Browser extension</div>
+      
+    </div>
+    <div class="future-card">
+      <div class="future-icon">✨</div>
+      <div class="future-name">Custom GPTs / Gems</div>
+      <div class="future-sub">AI assistant integrations</div>
+ 
+    </div>
+    <div class="future-card">
+      <div class="future-icon">🛒</div>
+      <div class="future-name">Magento / Others</div>
+      <div class="future-sub">E-commerce platform reach</div>
+    </div>
+  </div>
+  <div class="future-note" style="margin-top:10px;font-size:11px;color:var(--dim)">Each platform = a new distribution channel · same API, wider reach, zero extra work for John</div>
+</div>
+
+</div>
+
+<script>
+function fmt(n){return n.toLocaleString('en-US',{maximumFractionDigits:0})}
+function wCalc(){
+  const price=parseFloat(document.getElementById('wp').value)||42500;
+  const down=parseFloat(document.getElementById('wd').value)||5000;
+  const rate=parseFloat(document.getElementById('wr').value)||6.9;
+  const term=parseInt(document.getElementById('wt').value)||60;
+  const principal=Math.max(price-down,0);
+  const r=rate/100/12;
+  const monthly=r===0?principal/term:principal*(r*Math.pow(1+r,term))/(Math.pow(1+r,term)-1);
+  const totalInterest=monthly*term-principal;
+  document.getElementById('wm').textContent='$'+fmt(monthly);
+  document.getElementById('wla').textContent='$'+fmt(principal);
+  document.getElementById('wti').textContent='$'+fmt(totalInterest);
+  document.getElementById('wtc').textContent='$'+fmt(monthly*term+down);
+  let bal=principal;const rows=[];
+  for(let i=1;i<=term;i++){const ia=bal*r,pa=monthly-ia;bal=Math.max(bal-pa,0);rows.push({i,pay:monthly,p:pa,int:ia,bal})}
+  const tb=document.getElementById('wsb');tb.innerHTML='';
+  for(let i=0;i<Math.min(6,term);i++){
+    const rw=rows[i];const tr=document.createElement('tr');
+    tr.innerHTML=`<td>${rw.i}</td><td>$${fmt(rw.pay)}</td><td class="td-p">$${fmt(rw.p)}</td><td class="td-i">$${fmt(rw.int)}</td><td>$${fmt(rw.bal)}</td>`;
+    tb.appendChild(tr);
+  }
+  document.getElementById('wsm').textContent=term>6?`+ ${term-6} more months…`:'';
+}
+wCalc();
+</script>
